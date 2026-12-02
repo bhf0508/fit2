@@ -8,6 +8,24 @@
 
 ---
 
+## English
+
+**QNX Fit — A Questionnaire-Driven Training Plan App That Runs From a Single HTML File**
+
+Most fitness apps assume access to a fully equipped commercial gym. QNX Fit starts from the opposite end: what equipment do you actually have, and what are you actually trying to achieve?
+
+On first launch the app asks six questions — body metrics, training experience, goal, weekly frequency, available equipment, and priority muscle groups. A rule-based engine then selects from a pool of 57 exercises, filtered down to only those the user's equipment can support, and assembles a split (2/3/4/5-day) with per-exercise prescriptions: sets, rep ranges, rest intervals, RIR targets, and estimated starting loads derived from bodyweight ratios. A global usage counter keeps push and pull days from duplicating the same movements.
+
+The generated plan runs an eight-week periodization cycle — adaptation, volume, intensification, overreach, and deload — with set counts and RIR shifting week to week rather than being frozen at generation time.
+
+Progressive overload follows a double-progression model: when every set reaches the top of its rep range with reps in reserve, the app proposes a load increase (+2.5 kg upper body, +5 kg lower body); two consecutive sessions below the bottom of the range trigger a 10% deload.
+
+Between sessions, users log weight and reps per set, tick off completed sets to trigger an automatic rest timer with haptic feedback, and record body measurements. A dashboard renders weight and circumference trends as inline SVG. Everything persists to localStorage with a memory fallback and an automatic backup copy, plus JSON export/import for device migration. Multiple athlete profiles can coexist on one device.
+
+The entire application ships as one self-contained HTML file — no backend, no accounts, no CDN, no runtime build step, no external dependencies. This was a deliberate constraint: HarmonyOS NEXT no longer runs Android APKs, so a sideloaded native app was not an option for the target user. A single page hosted on GitHub Pages, added to the home screen, delivers the same experience fully offline.
+
+---
+
 ## 它做什么
 
 不是给你一份网上的通用模板，而是按**你自己的条件**现算一份：
